@@ -19,6 +19,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 	const filtrar = document.getElementById("filtrar");
 	const yy = document.getElementById("yy");
 	const xx = document.getElementById("xx");
+	const botaoCopiar = document.getElementById("copiarConvite");
+	let codigoGerado = "";
 
 
 
@@ -32,7 +34,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
 		if (error) {
 			console.error("Erro ao carregar registros:", error);
-			painel.textContent = `Erro ao carregar: ${error.message}`;
 			return;
 		}
 
@@ -88,8 +89,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 		}
 
 		statusDaCasa.textContent = "";
-		listaCasas.innerHTML = `Casas disponíveis para ${user.textContent}(Propirtário): <br> ` + casas.map(casa => casa.casa).join(",<br>");
-		listaCasasPi.innerHTML = `Casas disponíveis para ${user.textContent}(Piscineiro): <br> ` + casas.map(casa => casa.casa).join(",<br>");
+		listaCasas.innerHTML = `Casas disponíveis para ${user.textContent}: <br> ` + casas.map(casa => casa.casa).join(",<br>");
+		listaCasasPi.innerHTML = `Casas disponíveis para ${user.textContent}: <br> ` + casas.map(casa => casa.casa).join(",<br>");
 
 	}
 		document.getElementById("yy").addEventListener("click", function () {
@@ -105,6 +106,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 		document.getElementById('pnlCodigoProp').classList.remove('show')
 		menuLateral.classList.remove('mostrar')
 	})
+	document.getElementById("add").addEventListener('click', function () {
+		console.log('TESTE')
+		document.getElementById("pnlCasa").classList.add('show');
+		document.getElementById("pnlCodigoProp").classList.remove('show');
+		document.getElementById('pnlCodigoPisc').classList.remove('show')
+		menuLateral.classList.remove('mostrar')
+	});
 	xx.addEventListener('click', function () {
 		document.getElementById('pnlCodigoProp').classList.add('show')
 		document.getElementById('pnlCasa').classList.remove('show')
@@ -115,56 +123,189 @@ document.addEventListener("DOMContentLoaded", async function () {
 	btnMenu.addEventListener('click', async function () {
 		menuLateral.classList.toggle('mostrar')
 		const proprietario = document.getElementById("prop")
-		const { data: dados, error } = await banco
-			.from("Perfis")
-			.select("tipodeperfil")
-
-		if (error) {
-			console.error("Erro ao carregar perfil:", error);
-			return;
-		}
-
-		if (dados) {
-
-				proprietario.classList.add('show')
-			}
-
+		proprietario.classList.add('show')
 	})
 
-	botaoAdicionarCasa.addEventListener("click", async function () {
-		const nome = campoNomeDaCasa.value.trim();
 
-		if (nome === "") {
-			statusDaCasa.textContent = "Digite o nome da casa.";
-			return;
-		}
+const blocoDados = document.getElementById('hidden');
+const soCliente  = document.querySelectorAll('.soCliente');
+const tipoImovel = document.getElementById('tipoImovel');
 
-		const { data, error: erroUsuario } = await banco.auth.getUser();
-		if (erroUsuario || !data.user) {
-			statusDaCasa.textContent = "Você precisa estar logado para adicionar uma casa.";
-			console.error("Erro ao identificar a conta:", erroUsuario);
-			return;
-		}
-		const { error: erroInsercao } = await banco
-			.from("Casas")
-			.insert({
-				casa: nome,
-				proprietario: data.user.id,
-				piscineiro: null
-			});
+function mostrarPara(cliente) {
+  blocoDados.style.display = 'flex';                       // aparece nos dois casos
+  soCliente.forEach(el => el.style.display = cliente ? 'flex' : 'none');
+  tipoImovel.style.display = cliente ? 'flex' : 'none';
+}
 
-		if (erroInsercao) {
-			statusDaCasa.textContent = "Não foi possível adicionar a casa.";
-			console.error("Erro ao adicionar casa:", erroInsercao);
-			return;
-		}
+document.getElementById('cli').addEventListener('change', () => mostrarPara(true));
+document.getElementById('mim').addEventListener('change', () => mostrarPara(false));
 
-		statusDaCasa.textContent = `Casa "${nome}" adicionada.`;
-		campoNomeDaCasa.value = "";
+	const btn = document.getElementById('addCasa');
+	const val = id => document.getElementById(id).value.trim();
 
-		await carregarCasasDisponiveis();
+	// 1) Volume automático: compr × larg × prof × 1000 litros
+	function calcularVolume() {
+	  const n = id => parseFloat(val(id).replace(',', '.'));   // aceita "8,5"
+	  const c = n('compr'), l = n('larg'), p = n('prof');
+	  if (c > 0 && l > 0 && p > 0) {
+	    document.getElementById('vol').value = Math.round(c * l * p * 1000);
+	  }
+	}
+
+	// 2) Libera ou trava o botão conforme a escolha
+	function validar() {
+	  const paraCliente = document.getElementById('cli').checked;
+	  const paraMim = document.getElementById('mim').checked;
+
+	  const destinoOk = document.querySelector('input[name="destino"]:checked');
+
+	  // Se não escolheu nem "Cliente" nem "Para mim", o botão continua desativado
+	  if (!destinoOk) {
+	    btn.disabled = true;
+	    return;
+	  }
+
+	  let textosOk = false;
+
+	  if (paraMim) {
+	    // Para mim: exige APENAS o nome da casa (ignora revestimento e o resto)
+	    const obrigatorios = ['nomeCasa', 'vol'];
+		const camposPreenchidos = obrigatorios.every(id => val(id) !== '');
+		textosOk = camposPreenchidos;
+	  } else if (paraCliente) {
+	    // Para cliente: exige nome da casa, revestimento e todos os obrigatórios com asterisco
+	    const obrigatorios = ['nomeCasa', 'vol', 'cep', 'rua', 'num', 'bar', 'city', 'est', 'nomeRes', 'tel'];
+	    const camposPreenchidos = obrigatorios.every(id => val(id) !== '');
+	    const revestOk = document.querySelector('input[name="revestimento"]:checked');
+	    
+	    textosOk = camposPreenchidos && revestOk;
+	  }
+
+	  btn.disabled = !textosOk;
+	}
+
+	// 3) Um handler para tudo
+	function aoMudar(e) {
+	  if (['compr', 'larg', 'prof'].includes(e.target.id)) {
+	    calcularVolume();       // só recalcula se mexeu nas medidas
+	  }
+	  validar();
+	}
+
+	const pagina = document.querySelector('.pag');
+	pagina.addEventListener('input', aoMudar);
+	pagina.addEventListener('change', aoMudar);
+	pagina.addEventListener('keyup', aoMudar);
+	pagina.addEventListener('focusout', aoMudar); 
+
+	validar();   // estado inicial: botão já começa desabilitado
+
+	// 4) As variáveis só são lidas na hora de criar
+	btn.addEventListener('click', async function() {
+
+		const valOuNull = id => val(id) || null;
+
+const { data, error: erroUsuario } = await banco.auth.getUser();
+if (erroUsuario || !data.user) {
+	console.error("Erro ao identificar a conta:", erroUsuario);
+	return;
+}
+
+const { data: casa, error: erroInsercao } = await banco
+	.from("Casas")
+	.insert({
+		casa: val('nomeCasa'),
+		proprietario: data.user.id,
+		CEP: valOuNull('cep'),
+		rua: valOuNull('rua'),
+		numero: valOuNull('num'),
+		complemento: valOuNull('comp'),
+		bairro: valOuNull('bar'),
+		cidade: valOuNull('city'),
+		estado: val('est').toUpperCase() || null,
+		instrucoes_de_acesso: valOuNull('inst'),
+		tipo_imovel: document.querySelector('input[name="imovel"]:checked')?.value ?? null,
+		responsavel_nome: valOuNull('nomeRes'),
+		responsavel_telefone: valOuNull('tel'),
+		responsavel_email: valOuNull('mail'),
+	})
+	.select('id')
+	.single();
+
+	
+if (erroInsercao) {
+	console.error("Erro ao criar a casa:", erroInsercao);
+	return;
+}
+
+const num = id => val(id) === "" ? null : Number(val(id).replace(",", "."));
+const radio = nome => document.querySelector(`input[name="${nome}"]:checked`)?.value ?? null;
+
+const { error: erroPiscina } = await banco
+	.from("Piscinas")
+	.insert({
+		casa_id: casa.id,
+		revestimento: radio("revestimento"),
+		local: radio("local"),
+		comprimento: num("compr"),
+		largura: num("larg"),
+		profundidade: num("prof"),
+		volume: num("vol"),
+		tipo: val("trat") || null,            // tipo de tratamento (select)
+		filtro: valOuNull("filtro"),
+		aquecida: document.getElementById("pisc").checked,
+		iluminacao: document.getElementById("ilum").checked,
+		cascata: document.getElementById("casc").checked,
+		manutencao: radio("frequencia"),      // frequência das visitas
+		obs: valOuNull("obs"),
+	});
+
+if (erroPiscina) {
+	console.error("Erro ao salvar a piscina:", erroPiscina);
+	// a casa já foi criada: remove para não ficar casa sem piscina
+	await banco.from("Casas").delete().eq("id", casa.id);
+	statusDaCasa.textContent = "Não foi possível salvar a piscina: " + erroPiscina.message;
+	return;
+}
+statusDaCasa.textContent = `Casa "${val('nomeCasa')}" adicionada.`;
+	campoNomeDaCasa.value = "";
+
+	await carregarCasasDisponiveis();
 
 	});
+	const campoCep = document.getElementById('cep');
+
+campoCep.addEventListener('input', async () => {
+  // deixa só números
+  const cep = campoCep.value.replace(/\D/g, '');
+
+  // só busca quando tem 8 dígitos
+  if (cep.length !== 8) return;
+
+  try {
+    const resp = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+    const dados = await resp.json();
+
+    if (dados.erro) {
+      alert('CEP não encontrado');
+      return;
+    }
+
+    document.getElementById('rua').value  = dados.logradouro;
+    document.getElementById('bar').value  = dados.bairro;
+    document.getElementById('city').value = dados.localidade;
+    document.getElementById('est').value  = dados.uf;
+
+    document.getElementById('num').focus();   // pula para o número
+    validar();                                // reavalia o botão
+  } catch (e) {
+    console.error('Erro ao buscar CEP', e);
+  }
+});
+
+
+
+
 
 	botaoGerarConvite.addEventListener("click", async function () {
 		const idCasa = seletorCasaConvite.value;
@@ -187,9 +328,22 @@ document.addEventListener("DOMContentLoaded", async function () {
 		}
 
 		statusConvite.textContent =
-			`Convite: ${codigo} — válido por 24 horas. Compartilhe esse código com o piscineiro.`;
+			`Convite: ${codigo} — válido por 24 horas.`;
+		codigoGerado = codigo;
+		botaoCopiar.hidden = false;
 	});
 
+	botaoCopiar.addEventListener("click", async function () {
+    try {
+        await navigator.clipboard.writeText(codigoGerado);
+        botaoCopiar.textContent = "Código copiado!";
+    } catch (e) {
+        console.error("Erro ao copiar:", e);
+        botaoCopiar.textContent = "Não foi possível copiar";
+    }
+    setTimeout(() => { botaoCopiar.textContent = "Copiar código"; }, 2000);
+	});
+	
 	botaoAceitarConvite.addEventListener("click", async function () {
 		const codigo = campoCodigoConvite.value.trim();
 
@@ -289,7 +443,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 			session.user.user_metadata?.nome ||
 			session.user.email.split("@")[0];
 
-		initials.textContent = nome[0]+nome[1].toUpperCase()
+		initials.textContent = nome.slice(0, 2).toUpperCase()
 		user.textContent = nome;
 		account.textContent = nome;
 		localStorage.setItem("loginEfetuado", nome);
@@ -319,113 +473,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 	})
 
 
-	const entrar = document.getElementById("entrar");
-	const criarConta = document.getElementById("criarConta");
+	
 
-	entrar.addEventListener("click", async function () {
-		const email = document.getElementById("inputCad").value.trim();
-		const senha = document.getElementById("senhaCad").value;
-		const painel = document.getElementById("loginSit");
-		const { data, error } = await banco.auth.signInWithPassword({
-			email,
-			password: senha
-		});
-
-		if (error) {
-			document.getElementById("inputCad").style.border = "3px solid red"
-			document.getElementById("inputCad").style.color = "red"
-			document.getElementById("senhaCad").style.border = "3px solid red"
-			document.getElementById("senhaCad").style.color = "red"
-			painel.textContent = "E-mail ou senha incorretos.";
-			console.error(error);
-			return;
-		}
-
-		const nome =
-			data.user.user_metadata?.nome ||
-			document.getElementById("nomeInput").value.trim() ||
-			data.user.email.split("@")[0];
-
-		const tipoRadio = document.querySelector('input[name="check"]:checked');
-		const erroPerfil = await garantirPerfil(
-			data.user,
-			tipoRadio?.value
-		);
-
-		if (erroPerfil) {
-			painel.textContent = erroPerfil;
-			console.error(erroPerfil);
-			return;
-		}
-
-		localStorage.setItem("loginEfetuado", nome);
-		user.textContent = nome;
-		document.getElementById("inputCad").style.border = "3px solid green"
-		document.getElementById("senhaCad").style.border = "3px solid green"
-		document.getElementById("inputCad").style.color = "green"
-		document.getElementById("senhaCad").style.color = "green"
-		painelLogin.remove();
-		pnlCadatsro.remove();
-		location.reload()
-	});
-
-	criarConta.addEventListener("click", async function () {
-		const nome = document.getElementById("nomeInput").value.trim();
-		const email = document.getElementById("input").value.trim();
-		const senha = document.getElementById("senha").value;
-		const painelCadastro = document.getElementById("cadastroSit");
-
-		if (!nome || !email || !senha) {
-			painelCadastro.textContent =
-				"Preencha nome, e-mail e senha para criar a conta.";
-				document.getElementById("nomeInput").style.border = "3px solid red"
-				document.getElementById("input").style.border = "3px solid red"
-				document.getElementById("senha").style.border = "3px solid red"
-			return;
-		}
-
-
-		const { data, error } = await banco.auth.signUp({
-			email,
-			password: senha,
-			options: {
-				emailRedirectTo:
-					"https://guilhermecollisoares10-web.github.io/Controle-de-piscina/",
-				data: {
-					nome: nome,
-				}
-			}
-		});
-
-		if (error) {
-			painelCadastro.textContent =
-				"Não foi possível criar a conta: " + error.message;
-			console.error(error);
-			return;
-		}
-
-		if (data.session) {
-			const erroPerfil = await garantirPerfil(data.user, tipo);
-
-			if (erroPerfil) {
-				painelCadastro.textContent =
-					"Conta criada, mas não foi possível salvar o perfil: " + erroPerfil;
-				console.error(erroPerfil);
-				return;
-			}
-
-			localStorage.setItem("loginEfetuado", nome);
-			user.textContent = nome;
-			painelCadastro.textContent = "Conta criada.";
-			document.getElementById("nomeInput").style.border = "3px solid green"
-			document.getElementById("input").style.border = "3px solid green"
-			document.getElementById("senha").style.border = "3px solid green"
-			painelLogin.classList.remove("show");
-		} else {
-			painelCadastro.textContent =
-				"Conta criada. Confirme o e-mail e depois entre com sua conta.";
-		}
-	});
+	
 
 	const button = document.button;
 	const body = document.body;
@@ -437,11 +487,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 	//const genero  = document.getElementById('selectFormal');
 	//const pesquisa  = document.getElementById('pesquisa');
 
-	document.getElementById("add").addEventListener('click', function () {
-		document.getElementById("pnlCasa").classList.add('show');
-		document.getElementById("pnlCodigoProp").classList.remove('show');
-		menuLateral.classList.remove('mostrar')
-	});
+
 
 	async function mostrarRegistros(idCasa, dia) {
 		const painel = document.getElementById("painel");
@@ -496,7 +542,106 @@ document.addEventListener("DOMContentLoaded", async function () {
 			painel.appendChild(cartao);
 		}
 	}
+	const entrar = document.getElementById("entrar");
+	const criarConta = document.getElementById("criarConta");
+	if (entrar && criarConta) {
+	entrar.addEventListener("click", async function () {
+		const email = document.getElementById("inputCad").value.trim();
+		const senha = document.getElementById("senhaCad").value;
+		const painel = document.getElementById("loginSit");
+		const { data, error } = await banco.auth.signInWithPassword({
+			email,
+			password: senha
+		});
+
+		if (error) {
+			document.getElementById("inputCad").style.border = "3px solid red"
+			document.getElementById("inputCad").style.color = "red"
+			document.getElementById("senhaCad").style.border = "3px solid red"
+			document.getElementById("senhaCad").style.color = "red"
+			painel.textContent = "E-mail ou senha incorretos.";
+			console.error(error);
+			return;
+		}
+
+		const nome =
+			data.user.user_metadata?.nome ||
+			document.getElementById("nomeInput").value.trim() ||
+			data.user.email.split("@")[0];
+
+		const erroPerfil = await garantirPerfil(data.user);
+		if (erroPerfil) {
+			painel.textContent = erroPerfil;
+			console.error(erroPerfil);
+			return;
+		}
+
+		localStorage.setItem("loginEfetuado", nome);
+		user.textContent = nome;
+		document.getElementById("inputCad").style.border = "3px solid green"
+		document.getElementById("senhaCad").style.border = "3px solid green"
+		document.getElementById("inputCad").style.color = "green"
+		document.getElementById("senhaCad").style.color = "green"
+		painelLogin.remove();
+		pnlCadatsro.remove();
+		location.reload()
+	});
+	criarConta.addEventListener("click", async function () {
+		const nome = document.getElementById("nomeInput").value.trim();
+		const email = document.getElementById("input").value.trim();
+		const senha = document.getElementById("senha").value;
+		const painelCadastro = document.getElementById("cadastroSit");
+
+		if (!nome || !email || !senha) {
+			painelCadastro.textContent =
+				"Preencha nome, e-mail e senha para criar a conta.";
+				document.getElementById("nomeInput").style.border = "3px solid red"
+				document.getElementById("input").style.border = "3px solid red"
+				document.getElementById("senha").style.border = "3px solid red"
+			return;
+		}
 
 
+		const { data, error } = await banco.auth.signUp({
+			email,
+			password: senha,
+			options: {
+				emailRedirectTo:
+					"https://guilhermecollisoares10-web.github.io/Controle-de-piscina/",
+				data: {
+					nome: nome,
+				}
+			}
+		});
 
+		if (error) {
+			painelCadastro.textContent =
+				"Não foi possível criar a conta: " + error.message;
+			console.error(error);
+			return;
+		}
+
+		if (data.session) {
+			const erroPerfil = await garantirPerfil(data.user);
+
+			if (erroPerfil) {
+				painelCadastro.textContent =
+					"Conta criada, mas não foi possível salvar o perfil: " + erroPerfil;
+				console.error(erroPerfil);
+				return;
+			}
+
+			localStorage.setItem("loginEfetuado", nome);
+			user.textContent = nome;
+			painelCadastro.textContent = "Conta criada.";
+			document.getElementById("nomeInput").style.border = "3px solid green"
+			document.getElementById("input").style.border = "3px solid green"
+			document.getElementById("senha").style.border = "3px solid green"
+			painelLogin.classList.remove("show");
+		} else {
+			painelCadastro.textContent =
+				"Conta criada. Confirme o e-mail e depois entre com sua conta.";
+		}
+	});
+}
 });

@@ -5,342 +5,85 @@
 	<title> Adicionar Registros</title>
 	<link rel="stylesheet" href="CSS.css">
 	<link rel="stylesheet" href="menuFixo.css">	
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=add_circle,visibility,home,delete_forever,clear_all&display=block">
+	<link rel="stylesheet" href="CSSAddInf.css">	
+	<link rel="stylesheet"
+href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=chevron_right,home_pin,search_off,note_add,close,water_drop,home,person,logout,search,add_circle,key,text_select_jump_to_end,clear_all,visibility,delete_forever,waves,add,calendar_today,mail&display=block">	
 	</head>
 	<style>
-@media(max-width:980px) {
-	:root {
-		--bg-color: white;
-		--tx-color1: black;
-		--tx-color4: black;
-		transition: background-color 0.3s, color 0.3s;
+		body {
+			margin: 0;
 		}
-		
-		* {
-		font-family: "Montserrat", sans-serif;
-		}
-	body {
-	background-color: var(--bg-color);
-	}
-	p {
-	color: var(--tx-color1);
-	}
-	h1 {
-	color: var(--tx-color1);
-	font-size: 30px;
-	}
-	
-	label {
-	color: var(--tx-color1);
-	font-size: 15px;
-	}
-	
-	input {
-	padding: 20px;
-	width: 50%;
-	height: 10%;
-	background-color: var(--bg-color);
-	color: var(--tx-color4);
-	margin: 10px;
-	border-radius: 13px;
-	transform: scale(0.9)
-	}
-	
-	button {
-	cursor: pointer;
-	margin-bottom: 10px;
-	transition: transform 0.5s ease, border-radius 0.5s ease;
-	}
-	
-	.card-jogo {
-    width: 180px;
-    height: 260px;
-    background: #1e1e1e;
-    color: var(--tx-color2);
-    border: none;
-    border-radius: 12px;
-    padding: 10px;
-    cursor: pointer;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: 0.2s;
-	margin-right: 30px;
-	text-align: center;
-	justify-content: center;
-	}	
-	
-	.linha-jogos {
-	display: flex;
-	flex-direction: row;
-	overflow-x: scroll;
-	}
-	
-	.dia-jogo {
-    font-weight: bold;
-    text-align: center;
-    margin-bottom: 10px;
-    color: var(--tx-color2);
-	position: relative;
-	right: 15px;
-	font-size: 30px;
-	}
-	
-	.jogo-container {
-	justify-content: center;
-	align-items: center;
-	text-align: center;
-	}
-	
-	.imagem-real {
-		width: 100%;
-		height: 100%;
-		border-radius: 8px;
-	}
-	
-	button:hover {
-	transform: scale(1.2);
-	border-radius: 15px;
-
-	}
-	
-	.bar {
-	font-family: "Fjalla One", sans-serif;
-	font-size: 3vw;
-	}
-	
-	.container {
-	position: relative;
-	top: 150px;
-	}
-	
-	.buttons {
-	display: flex;
-	flex-direction: row;
-	width: 50px;
-	margin-bottom: 10px;
-	}
-	.buttons > button {
-		margin-bottom: 40px;
-
-	}
-	
-	.bib {
-	position: relative;
-	left: 60px;
-	transform: scale(2.5);
-	margin-top: 20px;
-	}
-	.title {
-	position: relative;
-	left: 70px;
-	top: 150px;
-	}
-	.material-symbols-outlined {
-  font-family: "Material Symbols Outlined";
-  font-weight: normal;
-  font-style: normal;
-  font-size: 24px;
-  line-height: 1;
-  display: inline-block;
-  white-space: nowrap;
-  direction: ltr;
-  font-feature-settings: "liga";
-  -webkit-font-feature-settings: "liga";
-  -webkit-font-smoothing: antialiased;
-  font-variation-settings:
-    "FILL" 0,
-    "wght" 400,
-    "GRAD" 0,
-    "opsz" 24;
-}
-	}
-	
-	@media(min-width:981px) {
-	:root {
-		--bg-color: #0f141a;
-		--tx-color1: white;
-		--fn-color: #314c53;
-		--tx-color4: black;
-		--cb-color: #121212;
-		transition: background-color 0.3s, color 0.3s;
-		}
-	* {
-	font-family: "Montserrat", sans-serif;
-	}
-	body {
-	background-color: var(--bg-color);
-	}
-	
-	h1 {
-	color: var(--tx-color1);
-	font-size: 30px;
-	}
-	p {
-	color: white;
-	}
-	label {
-	color: var(--tx-color1);
-	font-size: 20px;
-	}
-	
-	input {
-	padding: 20px;
-	width: 55%;
-	height: 10%;
-	background-color: #f2e7d2;
-	color: var(--tx-color4);
-	margin: 10px;
-	border-radius: 13px;
-	}
-	
-	button {
-	cursor: pointer;
-	margin-bottom: 10px;
-	transition: transform 0.5s ease, border-radius 0.5s ease;
-	}
-	
-	.card-jogo {
-    width: 180px;
-    height: 260px;
-    background: #1e1e1e;
-    color: var(--tx-color2);
-    border: none;
-    border-radius: 12px;
-    padding: 10px;
-    cursor: pointer;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: 0.2s;
-	margin-right: 30px;
-	text-align: center;
-	justify-content: center;
-	}	
-	
-	.linha-jogos {
-	display: flex;
-	flex-direction: row;
-	overflow-x: scroll;
-	}
-	
-	.dia-jogo {
-    font-weight: bold;
-    text-align: center;
-    margin-bottom: 10px;
-    color: var(--tx-color2);
-	position: relative;
-	right: 15px;
-	font-size: 30px;
-	}
-	
-	.jogo-container {
-	justify-content: center;
-	align-items: center;
-	text-align: center;
-	}
-	
-	.imagem-real {
-		width: 100%;
-		height: 100%;
-		border-radius: 8px;
-	}
-	
-	button:hover {
-	transform: scale(1.2);
-	border-radius: 15px;
-
-	}
-	
-	.bar {
-	font-family: "Fjalla One", sans-serif;
-	font-size: 3vw;
-	}
-	
-	.container {
-	position: relative;
-	top: 150px;
-	padding: 0px;
-	}
-	
-	.buttons {
-	display: flex;
-	flex-direction: column;
-	position: relative;
-	left: 800px;
-	bottom: 550px;
-	width: 200px;
-	margin-bottom: 10px;
-	margin-left: 700px;
-	}
-	
-	.panel {
-	position: relative;
-	bottom: 400px;
-	}
-	
-	.cards {
-	  border-radius: 40%;
-	   width: 100px;
-	}
-	.title {
-	position: relative;
-	left: 500px;
-	top: 150px;
-	}
-	.login {
-	font-size: 30px;
-	}
-	}
 	</style>
+
+
 	<body>
-	<p class="login">Login Realizado em: <span id="login" style="font-style:italic"></span></p>
-	<h1 class="bar" style="position:absolute;top:7vw;left: 20vw;"><a style="color: var(--tx-color1);" href="Página_Principal.html"><div style="text-decoration: underline; position:absolute;top:7vw;" class="bib" >Controle Piscina <span class="material-symbols-outlined">home</span></div></a></h1>
+		<header style="display: flex; flex-direction: column;background-color: #0B6E7C;height: 300px;margin: 0">
+				<p class="login">Login Realizado em: <span id="login" style="font-style:italic"></span></p>
+			<div style="display: flex;position: relative;top: 10px;left: 30px;gap: 30px;align-items: center;">
+				<div style="display: flex;background-color: rgba(255,255,255,0.14); color: white;border-radius: 15px;width: 50px;height: 50px;align-items: center;justify-content: center;"><span style="font-size: 30px;font-weight: 500;" class="material-symbols-outlined">
+			water_drop
+			</span>
+			</div>
+				<p style="color: white; font-weight: 600;font-size: 24px;">AquaControle</p>
+			</div>
+			<p style="color: white;line-height: 1.2; font-weight: 600; letter-spacing: -0.02e;position: relative;font-size: 24px;">Sua piscina sob controle, de qualquer lugar.</p>
+		</header>
+		<svg viewBox="0 0 390 40" preserveAspectRatio="none" style="display:block; width:100%; height:100px;">
+		<path d="M0,20 C100,50 250,-10 390,20 L390,0 L0,0 Z" fill="#1a5a63"></path>
+		</svg>
+
+
 	<h1 class="title"> Adicionar/ Atualizar/ Remover Registro da Biblioteca</h1>	
 	<div class="container">
 	<p>Não é necessário que todas as informações sejam preenchidas para adicionar um dia, é possivel apenas colocar apenas aquilo registrado e, se preciso, é possivel adicionar depois</p>
-		<label for="dia">Selecione o dia:</label>
-		<input type="date" id="dia"><br>
-		<label for="ph">Digite o Ph medido:</label>
-		<input type="text" id="ph" placeholder="Digite o Ph medido"><br>
-		<label for="clLivre">Digite o Cloro livre medido:</label>
-		<input type="number" id="clLivre" placeholder="Digite o Cloro livre"><br>
-		<label for="clCombinado">Digite o Cloro combinado medido:</label>
-		<input type="text" id="clCombinado" placeholder="Digite o Cloro combinado"><br>		
-		<label for="alcalinidade">Digite a Acalinidade total medida:</label>
-		<input type="number" id="alcalinidade" placeholder="Digite a Alcanilinidade total"><br>
-		<label for="durCalc">Digite a Dureza cálcica medida:</label>
-		<input type="number" id="durCalc" placeholder="Digite a Dureza cálcica"><br>
+	<fieldset class="id">
+		<label style="margin-left: 30px;font-size: 20px;font-weight: 500;" for="selCasa">Casa: *</label>
+		<select id="selCasa" style="padding: 25px; background-color: white; color: var(--tx-color1);border-radius: 13px; cursor: pointer;margin:10px;width: 70%;font-size: 15px;font-weight: 600;">
+		</select>
+		<label style="margin-left: 30px;font-size: 20px;font-weight: 500;" for="sel">Registro: </label>
+		<select id="sel" style="padding: 30px; background-color: white; color: var(--tx-color1);border-radius: 13px; cursor: pointer;margin: 10px;; width: 70%;font-size: 15px;font-weight: 600;">
+		</select>
+		<p style="font-size: 15px;font-weight: 100">Registro (opcional): para corrigir ou completar um registro existente, selecione-o e atualize as informações, sem precisar criar um novo.</p>
+	</fieldset>	
+	<fieldset class="id">	
+		<h1>Medições</h1>
+
+		<label class="label" for="dia">Selecione o dia:</label>
+		<input class="input" type="date" id="dia"><br>
+		<label class="label" for="ph">Digite o Ph medido:</label>
+		<input class="input type="text" id="ph" placeholder="Digite o Ph medido"><br>
+		<label class="label" for="clLivre">Digite o Cloro livre medido:</label>
+		<input class="input type="number" id="clLivre" placeholder="Digite o Cloro livre"><br>
+		<label class="label" for="clCombinado">Digite o Cloro combinado medido:</label>
+		<input class="input type="text" id="clCombinado" placeholder="Digite o Cloro combinado"><br>		
+		<label class="label" for="alcalinidade">Digite a Acalinidade total medida:</label>
+		<input class="input type="number" id="alcalinidade" placeholder="Digite a Alcanilinidade total"><br>
+		<label class="label" for="durCalc">Digite a Dureza cálcica medida:</label>
+		<input class="input type="number" id="durCalc" placeholder="Digite a Dureza cálcica"><br>
 		
 		<!--Novas infomações!!-->
 		
-		<label for="acCian">Digite o Ácido cianúrico medido:</label>
-		<input type="number" id="acCian" placeholder="Digite o Ácido cianúrico"><br>
-		<label for="TDS">Digite o TDS medido:</label>
-		<input type="number" id="TDS" placeholder="Digite o TDS"><br>
-		<label for="turbidez">Digite a Turbidez medida:</label>
-		<input type="number" id="turbidez" placeholder="Digite a Turbidez"><br>
-		<label for="obs">Digite a Observações realizadas:</label>
-		<input type="text" id="obs" placeholder="Digite as Observações"><br>
-		
-		<!--Novas infomações!-->
-		<select id="selCasa" style="padding: 30px; background-color: white; color: var(--tx-color1);border-radius: 13px; cursor: pointer;margin: 20px;width: 200px;">
-		</select><br>
-		
-		<!--<label for="img">Selecione uma imagem para o jogo:</label>
-		<input type="text" id="img" placeholder="Digite o codigo da imagem"><br>-->
-		<select id="sel" style="padding: 30px; background-color: white; color: var(--tx-color1);border-radius: 13px; cursor: pointer;">
-		</select>
+		<label class="label" for="acCian">Digite o Ácido cianúrico medido:</label>
+		<input class="input type="number" id="acCian" placeholder="Digite o Ácido cianúrico"><br>
+		<label class="label" for="TDS">Digite o TDS medido:</label>
+		<input class="input type="number" id="TDS" placeholder="Digite o TDS"><br>
+		<label class="label"  for="turbidez">Digite a Turbidez medida:</label>
+		<input class="input type="number" id="turbidez" placeholder="Digite a Turbidez"><br>
+		<label class="label" for="obs">Digite a Observações realizadas:</label>
+		<input class="input type="text" id="obs" placeholder="Digite as Observações"><br>
+		</fieldset>
+
+
 		<div class="buttons" style="margin-top: 40px;" >
-			<button class="cards" style=" background-color: white;width: 150px;color: var(--tx-color1); padding: 10px; border: none" id="add">Adicionar/atualizar<br><span class="material-symbols-outlined">add_circle</span></button>
-			<button class="cards" style=" background-color: white; padding: 10px;color: var(--tx-color1); border: none;" id="exc" >Excluir Registro<br><span class="material-symbols-outlined">clear_all</span></button>
-			<button class="cards" style=" background-color: white;color: var(--tx-color1); padding: 10px; border: none;" id="exi" >Exibir<br><span class="material-symbols-outlined">visibility</span></button>
-			<button class="cards" style="background-color: white;color: var(--tx-color1); padding: 10xp; border: none;" id="limp" >Limpar Todos os Registros<br><span class="material-symbols-outlined">delete_forever</span></button>
+			<button class="cards" style=" background-color: white;width: 150px;color: var(--tx-color1); padding: 10px; border: none;font-size: 15px;font-weight: 600;" id="add">Adicionar/atualizar<br><span style="color: rgb(24, 189, 24);font-size: 30px;" class="material-symbols-outlined">add_circle</span></button>
+			<button class="cards" style=" background-color: white; padding: 10px;color: var(--tx-color1); border: none;font-size: 15px;font-weight: 600;" id="exc" >Excluir Registro<br><span style="color: rgb(189, 57, 24);font-size: 30px;" class="material-symbols-outlined">clear_all</span></button>
+			<button class="cards" style=" background-color: white;color: var(--tx-color1); padding: 10px; border: none;font-size: 15px;font-weight: 600;" id="exi" >Exibir<br><span style="color: rgba(69, 83, 69, 0.986);font-size: 30px;" class="material-symbols-outlined">visibility</span></button>
+			<button class="cards" style="background-color: white;color: var(--tx-color1); padding: 10xp; border: none;font-size: 15px;font-weight: 600;" id="limp" >Limpar Todos os Registros<br><span style="color: rgb(189, 57, 24);font-size: 30px;" class="material-symbols-outlined">delete_forever</span></button>
 		</div>
-		<p style="padding: 70px;color: black;" id="painel"></p>
+		<p  style="padding: 10px;color: black;" id="painel"></p>
+		<a style="font-size: 30px;font-weight: 600;text-decoration: none;color:#0B6E7C;margin-bottom: 20px;" href="Página_Principal.html">Página Principal</a>
 	</div>
+
 	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 	<script>
 	  const banco = supabase.createClient(
@@ -361,7 +104,7 @@
 		let jogos = JSON.parse(localStorage.getItem("bibliotecaDias")) || {};
 		loginEfetuado = localStorage.getItem("loginEfetuado");
 		let login = document.getElementById('login');
-		login.textContent = loginEfetuado;
+		login.textContent = loginEfetuado || 'Convidado';
 		document.getElementById('dia').value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 		let adicionar = document.getElementById('add')
 		let atualizar = document.getElementById('atu')
@@ -400,6 +143,7 @@
 carregarSelectCasa();
 
 		async function mostrarJogosBonito() {
+		if (painel.innerHTML == "" ) {
 			painel.innerHTML = ""; // limpa o painel
 			const { data: dados, error } = await banco
 				.from("Controle de Piscina")
@@ -422,25 +166,32 @@ carregarSelectCasa();
 					.eq("id", piscina.id_casa)
 
 				painel.innerHTML += `
-					<p>
-						<strong>${piscina.dia}</strong><br>
-						ph: ${piscina.Ph}<br>
-						clCombinado: ${piscina.clComb}<br>
-						clLivre: ${piscina.clLivre}<br>
-						alcalinidade: ${piscina.alcalinidade}<br>
-						durCalc: ${piscina.durCal}<br>
-						acCian: ${piscina.acCian}<br>	
-						TDS: ${piscina.TDS}<br>
-						turbidez: ${piscina.turbidez}<br>
+				<fieldset class="id">	
+				<p>
+						<strong>Registro do dia <br> s${piscina.dia}</strong><br>
+						ph medido: ${piscina.Ph}<br>
+						clCombinado medido: ${piscina.clComb}<br>
+						clLivre medido: ${piscina.clLivre}<br>
+						alcalinidade medido: ${piscina.alcalinidade}<br>
+						durCalc medido: ${piscina.durCal}<br>
+						acCian medido: ${piscina.acCian}<br>	
+						TDS medido: ${piscina.TDS}<br>
+						turbidez medido: ${piscina.turbidez}<br>
 						casa: ${casas[0]["casa"]}<br>
 						Criado por: ${piscina.usuario}<br>
 					</p>
 					<hr>
+				</fieldset>
 				`;
+					}
+				}
+			}
+			
+			else {
+				painel.innerHTML = "";
 			}
 		}
-		}
-		mostrarJogosBonito()
+
 		
 		
 		function cleanInput() {
@@ -664,11 +415,18 @@ async function carregarSelect() {
 		return;
 	}
 
+
+
 	for (const registro of registros) {
+		const { data: casas} = await banco
+			.from("Casas")
+			.select("casa")
+			.eq("id", registro.id_casa)
+			.maybeSingle();
 		const option = document.createElement("option");
 		option.value = registro["Usuário"];
 		option.textContent =
-			`${registro.dia} — ${registro.usuario ?? "usuário"}`;
+			`${registro.dia} — ${casas.casa ?? "casa"}`;
 		select.appendChild(option);
 	}
 }

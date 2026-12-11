@@ -13,7 +13,7 @@
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 	<link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">
 	<link rel="stylesheet"
-href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=chevron_right,home_pin,search_off,note_add,close,water_drop,home,person,logout,search,key,text_select_jump_to_end,waves,add,calendar_today,mail&display=block">	
+href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=chevron_right,pool,home_pin,search_off,note_add,close,water_drop,home,person,logout,search,key,text_select_jump_to_end,waves,add,calendar_today,mail&display=block">	
 	<style>
 		@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 		@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
@@ -81,6 +81,9 @@ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_na
 				<button style="display: flex;gap :20px;align-items: center;" class="btnSai" type="button" onclick="location.href='Adicionar_informa%C3%A7%C3%A3o.html'"><div style="display: flex; align-items: center; width: 100px;border-radius: 15px; padding: 25px;background-color: #629eda3b; margin-left: 0px"><span style="font-size: 45px;" class="material-symbols-outlined">note_add</span></div>
 					Adicionar Registro <span style="margin-left: 330px;font-size: 40px" class="material-symbols-outlined">chevron_right</span></button>	
 				
+				<button style=";display: flex;gap :20px;align-items: center;" id="minhaCasa" class="btnSai" type="button"><div style="display: flex; align-items: center; width: 100px;border-radius: 15px; padding: 25px;background-color: #629eda3b; margin-left: -5px"><span style="font-size: 45px;" class="material-symbols-outlined">pool</span></div> 
+					Minhas Piscinas <span style="margin-left: 330px;font-size: 40px" class="material-symbols-outlined">chevron_right</span></button>
+
 				<button style="border-radius: 0 0 15px 15px;display: flex;gap :20px;align-items: center;" id="yy" class="btnSai" type="button"><div style="display: flex; align-items: center; width: 100px;border-radius: 15px; padding: 25px;background-color: #629eda3b; margin-left: -5px"><span style="font-size: 45px;" class="material-symbols-outlined">search</span></div> 
 					Pesquisa <span style="margin-left: 330px;font-size: 40px" class="material-symbols-outlined">chevron_right</span></button>	
 				
@@ -479,7 +482,40 @@ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_na
 			</button>
 		</div>
 
+</div>
+
+<div style="align-items: center;display: flex;flex-direction: column;" class="login" id="pnlMinhaCasa">
+		<header style="display: flex; flex-direction: column;background-color: #0B6E7C;height: 500px;">
+			<div style="display: flex;position: relative;top: 130px;left: 80px;gap: 30px;align-items: center;">
+				<div style="display: flex;background-color: rgba(255,255,255,0.14); color: white;border-radius: 15px;width: 100px;height: 100px;align-items: center;justify-content: center;"><span style="font-size: 50px;font-weight: 500;" class="material-symbols-outlined">
+			water_drop
+			</span>
+			</div>
+				<p style="color: white; font-weight: 600;font-size: 44px;">AquaControle</p>
+			</div>
+			<p style="color: white;line-height: 1.2; font-weight: 600; letter-spacing: -0.02e;position: relative;font-size: 54px;top: 80px;left: 10px;">Sua piscina sob controle, de qualquer lugar.</p>
+		</header>
+		<svg viewBox="0 0 390 40" preserveAspectRatio="none" style="display:block; width:100%; height:100px;">
+		<path d="M0,20 C100,50 250,-10 390,20 L390,0 L0,0 Z" fill="#1a5a63"></path>
+		</svg>
+
+		<h1 style="color: black; font-size: 8vw;text-decoration: underline;">Consultar Casa</h1>
+		<div class="criarCasa">
+			<label style="font-size: 4vw;font-weight: 700; margin-right: 10px;" for="casaConvite">Selecione a Casa para Consulta:</label>
+			<select style="position: relative;left: 10px;border: black 1px solid;padding: 40px;font-size: 4vw;font-weight: 550;border-radius: 15px;margin-top: 20px;" id="selMinha">
+				<option value="">Selecione uma casa</option>
+			</select>
+			<button id="consultar"
+			style="font-weight: 600; font-size: 40px;position: relative;background-color: #0B6E7C;color: white;border-radius: 15px;border: none;padding: 35px;width:90%;margin-left:30px;margin-top: 50px;">Ver 
+			Dados da Casa</button>
+			<p style="width: 100%;color: black; margin-top: 60px;margin-left: 150px;;">
+			<span style="font-size: 4vw;font-weight: 700;width: 100%;" id="consultaStatus"></span></p>
 		</div>
+
+</div>
+
+
+
 	<div style="align-items: center;display: flex;flex-direction: column;" class="login" id="pnlCodigoPisc">
 				<header style="display: flex; flex-direction: column;background-color: #0B6E7C;height: 500px;">
 			<div style="display: flex;position: relative;top: 130px;left: 80px;gap: 30px;align-items: center;">

@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 	const filtrar = document.getElementById("filtrar");
 	const yy = document.getElementById("yy");
 	const xx = document.getElementById("xx");
+	const minhaCasa = document.getElementById("minhaCasa");
 	const botaoCopiar = document.getElementById("copiarConvite");
 	let codigoGerado = "";
 
@@ -99,11 +100,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 			document.getElementById('pnlCodigoProp').classList.remove('show')
 			menuLateral.classList.remove('mostrar')
 			document.getElementById('pnlCodigoPisc').classList.remove('show')
+			document.getElementById("pnlMinhaCasa").classList.remove('show');
 		});
 	document.getElementById('xxPi').addEventListener('click', function () {
 		document.getElementById('pnlCodigoPisc').classList.add('show')
 		document.getElementById('pnlCasa').classList.remove('show')
 		document.getElementById('pnlCodigoProp').classList.remove('show')
+		document.getElementById("pnlMinhaCasa").classList.remove('show');
 		menuLateral.classList.remove('mostrar')
 	})
 	document.getElementById("add").addEventListener('click', function () {
@@ -111,10 +114,19 @@ document.addEventListener("DOMContentLoaded", async function () {
 		document.getElementById("pnlCasa").classList.add('show');
 		document.getElementById("pnlCodigoProp").classList.remove('show');
 		document.getElementById('pnlCodigoPisc').classList.remove('show')
+		document.getElementById("pnlMinhaCasa").classList.remove('show');
 		menuLateral.classList.remove('mostrar')
 	});
 	xx.addEventListener('click', function () {
 		document.getElementById('pnlCodigoProp').classList.add('show')
+		document.getElementById('pnlCasa').classList.remove('show')
+		document.getElementById("pnlMinhaCasa").classList.remove('show');
+		menuLateral.classList.remove('mostrar')
+		document.getElementById('pnlCodigoPisc').classList.remove('show')
+	})
+	minhaCasa.addEventListener('click', function () {
+		document.getElementById('pnlMinhaCasa').classList.add('show')
+		document.getElementById("pnlCodigoProp").classList.remove('show');
 		document.getElementById('pnlCasa').classList.remove('show')
 		menuLateral.classList.remove('mostrar')
 		document.getElementById('pnlCodigoPisc').classList.remove('show')
@@ -136,6 +148,114 @@ function mostrarPara(cliente) {
   soCliente.forEach(el => el.style.display = cliente ? 'flex' : 'none');
   tipoImovel.style.display = cliente ? 'flex' : 'none';
 }
+const select = document.getElementById("selMinha");
+const botaoConsulta = document.getElementById('consultar')
+	async function carregarSelectConsulta() {
+		
+		select.innerHTML = '<option value="">Selecione uma casa</option>';
+
+		const { data: registros, error } = await banco
+			.from("Casas")
+			.select("id, casa")
+
+		if (error) {
+			console.error("Erro ao carregar registros:", error);
+			return;
+		}
+
+		for (const registro of registros) {
+			const option = document.createElement("option");
+			option.value = registro.id;
+			option.textContent =
+				`${registro.casa}`;
+			select.appendChild(option);
+			console.log(registro)
+		}
+
+	}
+	
+	let painelDados = document.getElementById('consultaStatus')
+	botaoConsulta.addEventListener("click", async function () {
+		painelDados.innerHTML = "";
+		const idCasa = select.value;
+
+		if (!idCasa) {
+			painelDados.innerHTML = "Selecione uma casa.";
+			return;
+		}
+
+		painelDados.innerHTML = "Puxando dados...";
+
+			const { data: dados, error } = await banco
+				.from("Piscinas")
+				.select("*")
+				.eq("casa_id", idCasa)
+				.maybeSingle()
+			console.log(dados)
+			if (error) {
+				painelDados.textContent = `Erro ao consultar casa, ${error}`;
+				return
+			}
+			else if  (!dados)  {
+				painelDados.textContent = `Sem registros`;
+				return
+			}
+			else {
+				const { data: casas} = await banco
+					.from("Casas")
+					.select("*")
+					.eq("id", idCasa)
+					.maybeSingle()
+
+				const { data: perfis} = await banco
+					.from("Perfis")
+					.select("nome")
+					.eq("auth_id", casas.proprietario)
+					.maybeSingle()
+
+				painelDados.innerHTML = `
+				<fieldset class="id">	
+				<p>
+						<strong>Nome da casa: ${casas.casa}</strong><br>
+						Criado por: ${perfis?.nome}<br>
+						Tipo de imóvel: ${casas.tipo_imovel}<br>
+						<br>
+						<strong>Localização:</strong><br>
+						CEP: ${casas.CEP}<br>
+						Rua: ${casas.rua}<br>
+						Numero: ${casas.numero}<br>
+						Complemento: ${casas.complemento}<br>
+						Bairro: ${casas.bairro}<br>
+						Cidade: ${casas.cidade}<br>
+						Estado: ${casas.estado}<br>
+						Instruções: ${casas.instrucoes_de_acesso}<br>
+						<br>
+						<strong>Responsável:</strong><br>
+						Nome: ${casas.responsavel_nome}<br>
+						Telefone: ${casas.responsavel_telefone}<br>
+						Email: ${casas.responsavel_email}<br>
+						<br>
+						<strong>Dados:</strong><br>
+						Revestimento: ${dados.revestimento}<br>
+						Local: ${dados.local}<br>
+						Comprimeto: ${dados.comprimento}<br>
+						Largura: ${dados.largura}<br>
+						Profundidade: ${dados.profundidade}<br>
+						Volume: ${dados.volume}<br>
+						Tratamento: ${dados.tipo}<br>
+						Filtro/Bomba: ${dados.filtro}<br>
+						Aquecida?: ${dados.aquecida}<br>
+						Iluminação?: ${dados.iluminacao}<br>
+						Cascata?: ${dados.cascata}<br>
+						Manutenção: ${dados.manutencao}<br>
+						Observações: ${dados.obs}<br>
+					</p>
+				</fieldset>
+				`;
+		}
+	
+	});
+	carregarSelectConsulta()
 
 document.getElementById('cli').addEventListener('change', () => mostrarPara(true));
 document.getElementById('mim').addEventListener('change', () => mostrarPara(false));
@@ -211,6 +331,9 @@ if (erroUsuario || !data.user) {
 	return;
 }
 
+
+
+
 const { data: casa, error: erroInsercao } = await banco
 	.from("Casas")
 	.insert({
@@ -271,7 +394,7 @@ statusDaCasa.textContent = `Casa "${val('nomeCasa')}" adicionada.`;
 	campoNomeDaCasa.value = "";
 
 	await carregarCasasDisponiveis();
-
+	carregarSelectCasa()
 	});
 	const campoCep = document.getElementById('cep');
 

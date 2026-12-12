@@ -644,7 +644,49 @@ campoCep.addEventListener('input', async () => {
 	let initials = document.getElementById("initials");
 	initials.textContent = "VI"
 	user.textContent = "";
+	
+	banco.auth.onAuthStateChange(function (evento) {
+	if (evento === "PASSWORD_RECOVERY") {
+		document.getElementById("pnlNovaSenha").classList.add("show");
+	}
+});
+document.getElementById("esqueciSenha").addEventListener("click", async function () {
+	const email = document.getElementById("inputCad").value.trim();
+	const painel = document.getElementById("loginSit");
 
+	if (!email) {
+		painel.textContent = "Digite seu e-mail acima para receber o link.";
+		return;
+	}
+
+	const { error } = await banco.auth.resetPasswordForEmail(email, {
+		redirectTo: "https://guilhermecollisoares10-web.github.io/Controle-de-piscina/P%C3%A1gina_Principal.html"
+	});
+
+	painel.textContent = error
+		? "Não foi possível enviar: " + error.message
+		: "Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.";
+});
+
+document.getElementById("salvarNovaSenha").addEventListener("click", async function () {
+	const nova = document.getElementById("novaSenha").value;
+	const painel = document.getElementById("novaSenhaSit");
+
+	if (nova.length < 6) {
+		painel.textContent = "A senha precisa ter pelo menos 6 caracteres.";
+		return;
+	}
+
+	const { error } = await banco.auth.updateUser({ password: nova });
+
+	if (error) {
+		painel.textContent = "Não foi possível salvar: " + error.message;
+		return;
+	}
+
+	painel.textContent = "Senha alterada.";
+	location.replace(location.pathname);
+});
 	const { data: { session }, error } = await banco.auth.getSession();
 
 	if (error) {
@@ -729,7 +771,11 @@ campoCep.addEventListener('input', async () => {
 
 		document.getElementById("inicial").hidden = true;
 		document.getElementById("vazio").hidden = registros.length > 0;
-
+		const { data: casas } = await banco.from("Casas").select("id, casa");
+const nomesCasas = {};
+for (const c of casas ?? []) {
+	nomesCasas[c.id] = c.casa;
+}
 		for (const registro of registros) {
 			const cartao = document.createElement("div");
 			cartao.className = "jg1";
@@ -742,15 +788,25 @@ campoCep.addEventListener('input', async () => {
 			link.href =
 				`Controle_dia.html?dia=${encodeURIComponent(registro.dia)}`;
 
-			const imagem = document.createElement("img");
-			imagem.src = registro.codigo ||
-				"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSka65kV9IPeZQ8e5s3lATdqYM_XN-84ljKGS4pL6UvIQ&s=10";
-			imagem.alt = `Abrir registro do dia ${registro.dia}`;
-			imagem.style.width = "13vw";
-			imagem.style.height = "11vw";
-			imagem.style.borderRadius = "11px";
+			const info = document.createElement("div");
+			info.style.width = "20vw";
+			info.style.minHeight = "11vw";
+			info.style.padding = "10px";
+			info.style.borderRadius = "11px";
+			info.style.backgroundColor = "#e8f1f2";
+			info.style.color = "black";
 
-			link.appendChild(imagem);
+			const nomeCasa = document.createElement("strong");
+			nomeCasa.textContent = nomesCasas[registro.id_casa] ?? "Casa";
+
+			const medidas = document.createElement("div");
+			medidas.innerHTML = `<strong>pH:</strong> ${registro.Ph ?? "—"}<br>`;
+
+			const cloro = document.createElement("div");
+			cloro.innerHTML = `<strong>Cloro livre:</strong> ${registro.clLivre ?? "—"}`;
+
+			info.append(nomeCasa, medidas, cloro);
+			link.appendChild(info);
 			cartao.append(dia, link);
 			painel.appendChild(cartao);
 		}

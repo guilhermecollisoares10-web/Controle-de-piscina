@@ -6,7 +6,8 @@
 		<link rel="stylesheet" href="CSS.css">
 		<link rel="stylesheet" href="menuFixo.css">
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
-	 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=home&display=block">
+	 	<link rel="stylesheet"
+href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=chevron_right,pool,home_pin,search_off,note_add,close,water_drop,home,person,logout,search,key,text_select_jump_to_end,waves,add,calendar_today,mail&display=block">	
 	<style>
 	@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&family=Oswald:wght@200..700&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Share+Tech+Mono&display=swap');
 	@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Share+Tech+Mono&display=swap');
@@ -96,7 +97,6 @@
 		position: fixed;
 		display: inline-block;
 		top: 3vw;
-		left: 85vw;
 		z-index: 111111111111111111;
 		
 		
@@ -203,6 +203,13 @@
 			"GRAD" 0,
 			"opsz" 24;
 }
+body {
+	margin: 0;
+}
+	* {
+		font-size: 30px;
+		font-family: "Montserrat", sans-serif;
+	}
 	}
 	@media(min-width:981px) {
 	:root {
@@ -389,28 +396,52 @@
 	</style>
 	</head>
 	<body >
+		<header style="display: flex; flex-direction: column;background-color: #0B6E7C;height: 500px;">
+			<div style="display: flex;position: relative;top: 130px;gap: 30px;align-items: center;">
+				<div style="display: flex;background-color: rgba(255,255,255,0.14); color: white;border-radius: 15px;width: 100px;height: 100px;align-items: center;justify-content: center;"><span style="font-size: 50px;font-weight: 500;" class="material-symbols-outlined">
+			water_drop
+			</span>
+			</div>
+				<p style="color: white; font-weight: 600;font-size: 44px;">AquaControle</p>
+			</div>
+			<p style="color: white;line-height: 1.2; font-weight: 600; letter-spacing: -0.02e;position: relative;font-size: 54px;top: 80px;left: 10px;">Sua piscina sob controle, de qualquer lugar.</p>
+		</header>
+		<svg viewBox="0 0 390 40" preserveAspectRatio="none" style="display:block; width:100%; height:100px;">
+		<path d="M0,20 C100,50 250,-10 390,20 L390,0 L0,0 Z" fill="#1a5a63"></path>
+		</svg>
 	<div class="menu">
 		<!--<div class="zrd"><a style="font-size: 1vw;" href="zerados.html"><button class="btnz">Jogos Zerados</button></a></div>-->
 		<!--<div class="abn"><a style="font-size: 1vw;" href="Adicionar_informação.html"><button class="btna">Adiconar Dias</button></a></div>-->
-		<h1 style="position: relative;left: 250px;"><a style="color: var(--tx-color1);" href="Página_Principal.html"><div style="font-size: 7vw;text-decoration: underline;">Controle Piscina<span class="material-symbols-outlined">home</span></div></a></h1>
+		<h1 style="position: relative;"><a style="color: #0B6E7C;" href="Página_Principal.html"><div style="font-size: 9vw;text-decoration: none;color: #0B6E7C;font-weight: 600;">Controle Piscina</div></a></h1>
 		<!--<div class="est"><a style="font-size: 1vw;" href="Estatísticas_piscina.html"><button class="btne">Estatísticas</button></a></div>-->
-		<div style=" position: relative; top: 150px;">
+		<div style=" position: relative; top: 10px;">
 		
-		<h1 id="titulo" style="text-align: center;"></h1>
-		<h2 style="color: var(--tx-color1);text-align:left; ">Medidas do dia:</h2>
+		<h1 id="titulo" style="text-align: center;justify-items: center;align-items: center;justify-content: center;"></h1>
+		<h2 style="font-size: 5vw;font-weight: 600;color: var(--tx-color1);text-align:left; ">Medidas do dia:</h2>
 			
-				<table style="font-size: 4vw;border-collapse: separate;border-spacing: 2px;position: relative;left: 250px;border-radius: 12px;">
-					<tr><td>Ph medido: <span class="span" id="ph"></td></span></tr>
-					<tr><td>Cloro livre medido: <span class="span" id="clLivre"></span></td></tr>
-					<tr><td>Cloro combinado medido: <span class="span" id="clCombinado"></span></td></tr>
-					<tr><td>Alcalinidade medida: <span class="span" id="alcalinidade"></span></td></tr>
-					<tr><td>Dureza cálcica medida: <span class="span" id="durCalc"></span></td></tr>
-					<tr><td>Ácido cianúrico medido: <span class="span" id="acCian"></span></td></tr>
-					<tr><td>TDS medido: <span class="span" id="TDS"></span></td></tr>
-					<tr><td>Turbidez medida: <span class="span" id="turbidez"></span></td></tr>
-					<tr><td>Observações realizadas: <span id="obs" class="observacao"></span></td></tr>
-					<tr><td>Casa: <span id="casa" class="observacao"></span></td></tr>
-				</table>
+				<fieldset style="border: 1px solid #ccc; border-radius: 20px; padding: 30px; margin: 20px 0; font-size: 4vw;">
+				<legend style="font-weight: 700; padding: 0 10px; display: flex; align-items: center; gap: 8px;">
+					<span class="material-symbols-outlined">water_drop</span> Medições
+				</legend>
+
+				<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;"><strong>pH</strong><span class="span" id="ph"></span></div>
+				<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Cloro livre</strong><span class="span" id="clLivre"></span></div>
+				<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Cloro combinado</strong><span class="span" id="clCombinado"></span></div>
+				<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Alcalinidade</strong><span class="span" id="alcalinidade"></span></div>
+				<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Dureza cálcica</strong><span class="span" id="durCalc"></span></div>
+				<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Ácido cianúrico</strong><span class="span" id="acCian"></span></div>
+				<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;"><strong>TDS</strong><span class="span" id="TDS"></span></div>
+				<div style="display: flex; justify-content: space-between; padding: 8px 0;"><strong>Turbidez</strong><span class="span" id="turbidez"></span></div>
+			</fieldset>
+
+			<fieldset style="border: 1px solid #ccc; border-radius: 20px; padding: 30px; margin: 20px 0; font-size: 4vw;">
+				<legend style="font-weight: 700; padding: 0 10px; display: flex; align-items: center; gap: 8px;">
+					<span class="material-symbols-outlined">home</span> Informações
+				</legend>
+
+				<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Casa</strong><span id="casa" class="observacao"></span></div>
+				<div style="padding: 8px 0;"><strong>Observações</strong><br><span id="obs" class="observacao"></span></div>
+			</fieldset>
 						<!--<ul>
 							<li><a style="font-size: 1vw;" href="Estatísticas.html">Estatísticas de Desepenho</a></li></p></li>
 						</ul>

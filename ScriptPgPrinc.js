@@ -212,46 +212,135 @@ const botaoConsulta = document.getElementById('consultar')
 					.select("nome")
 					.eq("auth_id", casas.proprietario)
 					.maybeSingle()
+				
+				let tipoCasa = casas.tipo_imovel
+				let tipoRev = dados.revestimento
+				let aque = dados.aquecida
+				let ilum = dados.iluminacao
+				let casc = dados.cascata
+				let localPisc = dados.local
 
+				if (localPisc == "ext") {
+					localPisc = "Exterior"
+				}
+				else if ( localPisc == "cob") {
+					localPisc = "Coberta"
+				}
+
+				if (tipoCasa == "res") {
+					tipoCasa = "Residência"
+				}
+				else if ( tipoCasa == "con") {
+					tipoCasa = "Condomínio"
+				}
+				else if ( tipoCasa == "com") {
+					tipoCasa = "Comercial"
+				}
+				else if ( tipoCasa == "cha") {
+					tipoCasa = "Chácara"
+				}
+
+				if (tipoRev == "vin") {
+					tipoRev = "Vinil"
+				}
+				else if ( tipoRev == "fib") {
+					tipoRev = "Fibra"
+				}
+				else if ( tipoRev == "azu") {
+					tipoCasa = "Azulejo"
+				}
+				else if ( tipoRev == "pas") {
+					tipoCasa = "Pastilha"
+				}
+
+				if (aque === true) {
+					aque = "Sim"
+				}
+				else if ( aque === false) {
+					aque = "Não"
+				}
+
+				if (ilum === true) {
+					ilum = "Sim"
+				}
+				else if ( ilum === false) {
+					ilum = "Não"
+				}
+
+				if (casc === true) {
+					casc = "Sim"
+				}
+				else if ( casc === false) {
+					casc = "Não"
+				}
+
+				if (!casas.responsavel_nome) {
+					painelDados.innerHTML = `
+				<fieldset class="id">	
+				<p>
+						<strong>Nome da casa: ${casas.casa}</strong><br>
+						Criado por: ${perfis?.nome}<br>
+						Tipo de imóvel: ${tipoCasa || "Não informado"}<br>
+						Imóvel para mim<br>
+						<br>
+						<strong>Dados:</strong><br>
+						Revestimento: ${tipoRev}<br>
+						Local: ${localPisc || "Não informado"}<br>
+						Comprimeto: ${`${dados.comprimento} metros`}<br>
+						Largura: ${`${dados.largura} metros`}<br>
+						Profundidade: ${`${dados.profundidade} metros`}<br>
+						Volume: ${`${dados.volume} metros cúbicos`}<br>
+						Tratamento: ${dados.tipo || "Não informado"}<br>
+						Filtro/Bomba: ${dados.filtro || "Não informado"}<br>
+						Aquecida?: ${aque || "Não informado"}<br>
+						Iluminação?: ${ilum|| "Não informado"}<br>
+						Cascata?: ${casc || "Não informado"}<br>
+					</p>
+				</fieldset>
+				`;
+				}
+				else {
 				painelDados.innerHTML = `
 				<fieldset class="id">	
 				<p>
 						<strong>Nome da casa: ${casas.casa}</strong><br>
 						Criado por: ${perfis?.nome}<br>
-						Tipo de imóvel: ${casas.tipo_imovel}<br>
+						Tipo de imóvel: ${tipoCasa || "Não informado"}<br>
+						Imóvel para cliente<br>
 						<br>
 						<strong>Localização:</strong><br>
 						CEP: ${casas.CEP}<br>
 						Rua: ${casas.rua}<br>
 						Numero: ${casas.numero}<br>
-						Complemento: ${casas.complemento}<br>
+						Complemento: ${casas.complemento || "Não informado"}<br>
 						Bairro: ${casas.bairro}<br>
 						Cidade: ${casas.cidade}<br>
 						Estado: ${casas.estado}<br>
-						Instruções: ${casas.instrucoes_de_acesso}<br>
+						Instruções: ${casas.instrucoes_de_acesso || "Não informado"}<br>
 						<br>
 						<strong>Responsável:</strong><br>
 						Nome: ${casas.responsavel_nome}<br>
 						Telefone: ${casas.responsavel_telefone}<br>
-						Email: ${casas.responsavel_email}<br>
+						Email: ${casas.responsavel_email || "Não informado"}<br>
 						<br>
 						<strong>Dados:</strong><br>
-						Revestimento: ${dados.revestimento}<br>
-						Local: ${dados.local}<br>
-						Comprimeto: ${dados.comprimento}<br>
-						Largura: ${dados.largura}<br>
-						Profundidade: ${dados.profundidade}<br>
-						Volume: ${dados.volume}<br>
-						Tratamento: ${dados.tipo}<br>
-						Filtro/Bomba: ${dados.filtro}<br>
-						Aquecida?: ${dados.aquecida}<br>
-						Iluminação?: ${dados.iluminacao}<br>
-						Cascata?: ${dados.cascata}<br>
-						Manutenção: ${dados.manutencao}<br>
-						Observações: ${dados.obs}<br>
+						Revestimento: ${tipoRev}<br>
+						Local: ${localPisc || "Não informado"}<br>
+						Comprimeto: ${`${dados.comprimento} metros`}<br>
+						Largura: ${`${dados.largura} metros`}<br>
+						Profundidade: ${`${dados.profundidade} metros`}<br>
+						Volume: ${`${dados.volume} metros cúbicos`}<br>
+						Tratamento: ${dados.tipo || "Não informado"}<br>
+						Filtro/Bomba: ${dados.filtro || "Não informado"}<br>
+						Aquecida?: ${aque || "Não informado"}<br>
+						Iluminação?: ${ilum || "Não informado"}<br>
+						Cascata?: ${casc || "Não informado"}<br>
+						Manutenção: ${`${dados.manutencao} dia(s) na semana` || "Não informado"}<br>
+						Observações: ${dados.obs || "Não informado"}<br>
 					</p>
 				</fieldset>
 				`;
+			}
 		}
 	
 	});
@@ -395,6 +484,7 @@ statusDaCasa.textContent = `Casa "${val('nomeCasa')}" adicionada.`;
 
 	await carregarCasasDisponiveis();
 	carregarSelectCasa()
+	carregarSelectConsulta()
 	});
 	const campoCep = document.getElementById('cep');
 

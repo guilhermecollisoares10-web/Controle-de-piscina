@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fc3d0"/>
+      <stop offset="1" stop-color="#0b6e7c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#agua)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.28">
+    <path d="M-40 190 q60 -40 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0"/>
+    <path d="M-100 350 q60 -40 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0"/>
+    <path d="M-20 510 q60 -40 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0"/>
+    <path d="M-80 670 q60 -40 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0"/>
+    <path d="M-40 830 q60 -40 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0"/>
+  </g>
+  <!-- escada -->
+  <g fill="none" stroke="#f4fbfc" stroke-width="22" stroke-linecap="round">
+    <path d="M520 0 V430"/>
+    <path d="M660 0 V430"/>
+    <path d="M520 110 H660 M520 220 H660 M520 330 H660"/>
+  </g>
+  <!-- boia -->
+  <g transform="translate(270 640)">
+    <circle r="130" fill="none" stroke="#ffffff" stroke-width="70"/>
+    <circle r="130" fill="none" stroke="#f2705b" stroke-width="70" stroke-dasharray="102.1 102.1"/>
+  </g>
+</svg>

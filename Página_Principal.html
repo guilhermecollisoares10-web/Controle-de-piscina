@@ -145,7 +145,7 @@ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_na
 			style="font-weight: 700;font-size: 40px;text-decoration: underline;background-color: white;color: #292c37; border: none;">Cadastre-se</button>
 		</div>
 		</div>
-		<div id="imagem" style="width: 50%;height: 100%;"><img style="width: 100%; height: 100%; object-fit: cover;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4e2syrS35AliSvE7Zx0Agluq8anb_RCEozVXLx18M7g&s=10"></div>
+		<div id="imagem" style="width: 50%;height: 100%;"><img style="width: 100%; height: 100%; object-fit: cover;" src="piscina.svg" alt=""></div>
 	</div>
 
 	<div class="login" id="pnlNovaSenha"
@@ -160,6 +160,7 @@ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_na
 	</div>
 
 	<div class="login" style="z-index: 900000000001;" id="pnlCadatsro">
+		<div>
 		<header style="display: flex; flex-direction: column;background-color: #0B6E7C;height: 500px;">
 			<div style="display: flex;position: relative;top: 130px;left: 80px;gap: 30px;align-items: center;">
 				<div style="display: flex;background-color: rgba(255,255,255,0.14); color: white;border-radius: 15px;width: 100px;height: 100px;align-items: center;justify-content: center;"><span style="font-size: 50px;font-weight: 500;" class="material-symbols-outlined">
@@ -187,21 +188,25 @@ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_na
 			<label style="position: relative;right: 20px;font-size: 30px;"for="senha">Senha:</label>
 			<input style="font-size: 30px;margin-bottom: 30px;padding: 30px;" type="password" id="senha"
 				placeholder="Digite sua senha">
+			<p style="font-size: 26px; text-align: center; color: #292c37; margin: 20px;">Ao criar a conta, seus dados
+				serão tratados conforme o <a href="privacidade.html" style="color: #0B6E7C;">Aviso de Privacidade</a>.</p>
 		</div>
-		<div style="position:relative; top: 90px;right: 1%;">
+		<div id="btnCriar" style="position:relative; top: 90px;right: 1%;">
 			<button id="criarConta"
 				style="font-weight: 600; font-size: 40px;position: relative;left: 50px;top: 50px;background-color: #0B6E7C;color: white;border-radius: 15px;border: none;padding: 35px;width:90%;">Criar
 				conta</button>
 			<p style="position: relative; top: 40px;margin: 30px;color: black"><span
 					style="color: black;font-size: 50px" id="cadastroSit"></span></p>
 		</div>
-		<div style="display: flex; position: relative;top: 300px;left: 270px;">
+		<div id="btnTemConta" style="display: flex; position: relative;top: 300px;left: 270px;">
 		<p style="font-weight:500 ;font-size: 40px;">Já tem conta?
 		<button id="elogin"
 			style="font-weight: 700;font-size: 40px;text-decoration: underline;background-color: white;color: #292c37; border: none;">Entrar</button>
 		</p>
 		</div>
-		
+		</div>
+		<div id="imagemCad"><img style="width: 100%; height: 100%; object-fit: cover;" src="piscina.svg" alt=""></div>
+
 
 	</div>
 
@@ -449,6 +454,8 @@ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_na
 		<button id="addCasa"
 			style="font-weight: 600; font-size: 40px;position: relative;width: 100%;background-color: #0B6E7C;color: white;border-radius: 15px;border: none;padding: 35px;width:90%;">Criar
 			Casa</button>
+		<p style="font-size: 20px; text-align: center; color: #292c37; margin: 20px;">Os dados informados seguem o
+			<a href="privacidade.html" style="color: #0B6E7C;">Aviso de Privacidade</a>.</p>
 	</div>
 	<div style="position: relative; left: 2%;pointer-events: none;">
 		<p style="width: 100%;color: black;position: relative;margin: 40px;font-size: 15px; font-weight: 700;"><span id="casaStatus"></span>
@@ -510,8 +517,9 @@ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_na
 		<path d="M0,20 C100,50 250,-10 390,20 L390,0 L0,0 Z" fill="#1a5a63"></path>
 		</svg>
 
-		<h1 style="color: black; font-size: 8vw;text-decoration: underline;">Consultar Casa</h1>
+		
 		<div class="criarCasa">
+			<h1 style="color: black; font-size: 8vw;text-decoration: underline;">Consultar Casa</h1>
 			<label style="font-size: 4vw;font-weight: 700; margin-right: 10px;" for="casaConvite">Selecione a Casa para Consulta:</label>
 			<select style="position: relative;left: 10px;border: black 1px solid;padding: 40px;font-size: 4vw;font-weight: 550;border-radius: 15px;margin-top: 20px;" id="selMinha">
 				<option value="">Selecione uma casa</option>
@@ -519,7 +527,7 @@ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_na
 			<button id="consultar"
 			style="font-weight: 600; font-size: 40px;position: relative;background-color: #0B6E7C;color: white;border-radius: 15px;border: none;padding: 35px;width:90%;margin-left:30px;margin-top: 50px;">Ver 
 			Dados da Casa</button>
-			<p style="width: 100%;color: black; margin-top: 60px;margin-left: 150px;;">
+			<p style="width: 100%;color: black; margin-top: 60px;margin-left: 200px;;">
 			<span style="font-size: 4vw;font-weight: 700;width: 100%;" id="consultaStatus"></span></p>
 		</div>
 
@@ -564,7 +572,7 @@ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_na
 	<div id="pgPrinc" class="menu">
 		<header style="display: flex; flex-direction: column;background-color: #0B6E7C;height: 500px;">
 		<div style="display: flex;position: relative;top: 130px;gap: 30px;align-items: center;">
-		<div style="display: flex;background-color: rgba(255,255,255,0.14); color: white;border-radius: 15px;margin-left: 80px;width: 100px;height: 100px;align-items: center;justify-content: center;"><span style="font-size: 50px;font-weight: 500;" class="material-symbols-outlined">
+		<div style="display: flex;background-color: rgba(255,255,255,0.14); color: white;border-radius: 15px;width: 100px;height: 100px;align-items: center;justify-content: center;"><span style="font-size: 50px;font-weight: 500;" class="material-symbols-outlined">
 		water_drop
 		</span>
 		</div>
@@ -584,7 +592,7 @@ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_na
 
 		<h2 style="text-align: center;font-size: 40px;font-weight: 600;margin-top: 50px;">Olá,  <span id="user"
 				style="font-style:italic; font-size: 45px;"></span>. Consulte as medições de uma casa por dia.</h2>
-
+			<div id="total">
 		<div class="mencont">
 			<button class="color"><label style="margin-right: 650px;margin-bottom: 20px;" for="selCasa">Casa</label><br><select class="sel" id="selCasa"
 					style="border: 1px black solid;"></select></button>
@@ -603,7 +611,7 @@ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_na
 			</div>
 			<div class="table1" id="painel"></div>
 		</div>
-
+	</div>
 		<p style="margin-right: 600px;">AquaControle, 2026</p>
 
 	</div>
@@ -619,17 +627,6 @@ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_na
 		);
 
 		
-
-		async function testarBanco() {
-			const { data, error } = await banco
-				.from("Controle de Piscina")
-				.select("*");
-
-			console.log("Dados:", data);
-			console.log("Erro:", error);
-		}
-
-		testarBanco();
 	</script>
 </body>
 </html>
